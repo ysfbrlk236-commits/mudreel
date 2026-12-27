@@ -1,6 +1,8 @@
 # Mudreel
 
-Ege'den Erzurum'a tek yolculuk: çamur, taş, buz ve vinç halatıyla ilerlenen, sakin ama zorlu bir arazi sürüş oyunu. Tarayıcıda ve Windows'ta çalışır.
+Ege'den Erzurum'a tek yolculuk: çamur, taş, buz ve vinç halatıyla ilerlenen, sakin ama zorlu bir arazi sürüş oyunu. Windows için.
+
+**[Son sürümü indir](../../releases/latest)**
 
 ![Karadeniz](gorsel/1.jpg)
 
@@ -20,10 +22,13 @@ Ege'den Erzurum'a tek yolculuk: çamur, taş, buz ve vinç halatıyla ilerlenen,
 - Oynadıkça açılan sticker, jant ve parçalar
 - En çok 3 kişiyle online sürüş
 
-## Oyna
+## Kurulum
 
-- **Tarayıcı:** [ysfbrlk236-commits.github.io/mudreel](https://ysfbrlk236-commits.github.io/mudreel/) (bilgisayarda Chrome ya da Edge önerilir)
-- **Windows:** [Releases](../../releases) bölümündeki zip dosyasını indir, klasöre çıkar, `Mudreel.exe` dosyasını aç. Uygulama imzalı olmadığı için Windows uyarı gösterebilir.
+1. [Releases](../../releases/latest) sayfasından `Mudreel-Windows.zip` dosyasını indir.
+2. Zip dosyasını bir klasöre çıkar.
+3. `Mudreel.exe` dosyasını aç.
+
+Uygulama imzalı olmadığı için Windows uyarı gösterebilir: **Ek bilgi > Yine de çalıştır**.
 
 ## Tuşlar
 
@@ -34,7 +39,7 @@ Ege'den Erzurum'a tek yolculuk: çamur, taş, buz ve vinç halatıyla ilerlenen,
 | F | Vinç |
 | R (basılı tut) | Son bayrağa dön |
 | O | Hasar raporu |
-| N | Araç ekranı (Windows) |
+| N | Araç ekranı |
 | Esc | Menü |
 
 ## Derle
@@ -45,13 +50,7 @@ Node.js gerekir.
 node yap.mjs
 ```
 
-Oyun `docs/` klasörüne yazılır. Yerelde denemek için:
-
-```
-npx serve docs
-```
-
-Windows uygulamasını denemek için derledikten sonra:
+Bu komut oyunu derleyip `windows/app/oyun/` klasörüne koyar. Denemek için:
 
 ```
 cd windows/app
@@ -63,7 +62,6 @@ Windows zip dosyası `windows/paket.mjs` ile (Linux ya da WSL), APK `android/yap
 ## Klasörler
 
 - `oyun/src/` oyunun kodu: `main.js` ana döngü, `physics.js` araç fiziği, `terrain.js` arazi ve parkurlar, `world.js` ışık, ağaç, çim, `truck.js` araç modelleri ve hasar, `net.js` online
-- `docs/` derlenmiş web sürümü
 - `windows/`, `android/` uygulama kabukları
 
 Oyunun eski adı Overmoor'du. Kayıtlar ve Android paketi içeride bu adı kullanmaya devam eder.
@@ -76,4 +74,4 @@ Kullanılan kütüphane, yazı tipi ve ses kaynakları: [UCUNCU_TARAF.md](UCUNCU
 
 ---
 
-**English:** Mudreel is a calm but demanding low-poly off-road game set on one continuous journey across four regions of Türkiye. It runs in the browser and on Windows, built with three.js. The game is in Turkish.
+**English:** Mudreel is a calm but demanding low-poly off-road game set on one continuous journey across four regions of Türkiye. It runs on Windows and is built with three.js. The game is in Turkish.
