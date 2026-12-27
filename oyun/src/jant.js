@@ -1,0 +1,33 @@
+// MUDREEL - jantlar: her biri ayrı model (aks x yönünde, yüz +x)
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { col } from './world.js';
+const pt = (g, h) => { g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv'); const c = col(h), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; };
+const DK = '#211e26', R = .236;
+const cy = (r, l, x, y, z, c, s = 20, r2 = r) => pt(new THREE.CylinderGeometry(r2, r, l, s).rotateZ(-Math.PI / 2).translate(x, y, z), c);
+const tor = (r, t, x, c, s = 24) => pt(new THREE.TorusGeometry(r, t, 6, s).rotateY(Math.PI / 2).translate(x, 0, 0), c);
+// kol: r0'dan r1'e, eni w0 -> w1, a açısı, dx dışa çıkıntı, tw burulma
+const arm = (a, r0, r1, w0, w1, c, dx = 0, th = .034, sk = 0) => { const g = new THREE.BoxGeometry(th, r1 - r0, 1, 1, 1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const t = p.getY(i) / (r1 - r0) + .5; p.setXYZ(i, p.getX(i) + dx * (1 - t), r0 + t * (r1 - r0), p.getZ(i) * (w0 + (w1 - w0) * t) + sk * t); } g.computeVertexNormals(); return pt(g.rotateX(a), c); };
+const ring = (n, f) => Array.from({ length: n }, (_, i) => f(i / n * 6.28318, i)).flat();
+const bolts = (n, r, c, s = .011, x = .012) => ring(n, a => cy(s, .02, x, Math.cos(a) * r, Math.sin(a) * r, c, 6));
+export const JANT = [
+  { id: '', ad: 'Standart' },
+  { id: 'krem', ad: 'Krem çelik', c: ['#f1e6d2', '#d8c7a4', '#2f8f8a'], f: (a, b, c) => [cy(R, .05, -.02, 0, 0, a, 24), cy(.175, .02, .008, 0, 0, b, 24), ...ring(8, q => cy(.032, .014, .014, Math.cos(q) * .125, Math.sin(q) * .125, DK, 10)), cy(.058, .07, .02, 0, 0, c, 14)] },
+  { id: 'bes', ad: 'Beş kol', c: ['#cfd3d6', '#8c9298', '#2a2630'], f: (a, b, c) => [...ring(5, q => arm(q, .03, .222, .085, .062, a, .03)), cy(.066, .05, .03, 0, 0, a, 16), cy(.036, .02, .06, 0, 0, c, 12), ...bolts(5, .05, b, .008, .058)] },
+  { id: 'cift', ad: 'Çift kol', c: ['#3a3640', '#8c8a93', '#e0922f'], f: (a, b, c) => [...ring(6, q => [arm(q - .13, .04, .224, .026, .022, a, .025), arm(q + .13, .04, .224, .026, .022, a, .025)]), cy(.062, .05, .028, 0, 0, a, 16), cy(.034, .02, .056, 0, 0, c, 12)] },
+  { id: 'ykol', ad: 'Y kol', c: ['#e0922f', '#a8641c', '#3a261c'], f: (a, b, c) => [...ring(5, q => [arm(q, .03, .14, .05, .04, a, .03), arm(q + .10, .13, .225, .026, .024, a, .012, .032, .045), arm(q - .10, .13, .225, .026, .024, a, .012, .032, -.045)]), cy(.060, .05, .03, 0, 0, b, 16), cy(.034, .02, .058, 0, 0, c, 12)] },
+  { id: 'kilit', ad: 'Kilitli çember', c: ['#c4432e', '#d9d2c4', '#2a2630'], f: (a, b, c) => [tor(.226, .019, .012, a, 28), ...bolts(16, .226, b, .010, .030), ...ring(6, q => arm(q, .03, .20, .07, .045, c, .01)), cy(.07, .04, .014, 0, 0, c, 14), cy(.04, .03, .032, 0, 0, a, 12)] },
+  { id: 'petek', ad: 'Petek', c: ['#d8b25a', '#9a7a34', '#3a261c'], f: (a, b, c) => [...ring(10, q => [arm(q, .05, .225, .017, .015, a, .01, .028, .070), arm(q, .05, .225, .017, .015, b, .018, .028, -.070)]), cy(.056, .05, .02, 0, 0, a, 16), cy(.030, .02, .048, 0, 0, c, 12)] },
+  { id: 'disk', ad: 'Düz disk', c: ['#e9e2d4', '#2f8f8a', '#c4432e'], f: (a, b, c) => [cy(R - .004, .03, -.002, 0, 0, a, 28, .20), tor(.15, .009, .022, b, 28), tor(.115, .005, .024, b, 24), cy(.045, .03, .022, 0, 0, c, 16)] },
+  { id: 'ralli', ad: 'Ralli', c: ['#f2f0ea', '#c8c2b4', '#4a6a9c'], f: (a, b, c) => [...ring(8, q => arm(q, .04, .224, .046, .034, a, .012)), tor(.13, .010, .012, b, 24), cy(.064, .04, .02, 0, 0, a, 16), cy(.036, .02, .044, 0, 0, c, 12)] },
+  { id: 'turbin', ad: 'Türbin', c: ['#b9c4c8', '#7f8c92', '#c4432e'], f: (a, b, c) => [...ring(12, (q, i) => arm(q, .05, .225, .030, .055, i % 2 ? a : b, .014, .022, .055)), cy(.06, .045, .02, 0, 0, a, 18), cy(.032, .02, .046, 0, 0, c, 12)] },
+  { id: 'tel', ad: 'Tel jant', c: ['#e6e2d8', '#b9b1a4', '#c8902f'], f: (a, b, c) => [...ring(14, q => [arm(q, .03, .226, .007, .006, a, .05, .008, .05), arm(q, .03, .226, .007, .006, b, .035, .008, -.05)]), cy(.040, .09, .03, 0, 0, c, 14), tor(.225, .010, .004, a, 26)] },
+  { id: 'uckol', ad: 'Üç kol', c: ['#4f7a4a', '#39593a', '#f1e6d2'], f: (a, b, c) => [...ring(3, q => arm(q, .02, .224, .15, .085, a, .022)), cy(.082, .04, .02, 0, 0, b, 18), cy(.046, .02, .046, 0, 0, c, 14), ...bolts(6, .064, c, .007, .044)] },
+  { id: 'yildiz', ad: 'Pusula', c: ['#f0b63c', '#b98420', '#3a261c'], ac: 'n:4', f: (a, b, c) => [...ring(4, q => arm(q, .0, .226, .12, .012, a, .032)), ...ring(4, q => arm(q + .785, .0, .19, .09, .010, b, .020)), cy(.038, .03, .05, 0, 0, c, 14)] },
+  { id: 'gunes', ad: 'Güneş', c: ['#e8642c', '#f0b63c', '#f7ecd0'], ac: 'n:8', f: (a, b, c) => [cy(.10, .05, .012, 0, 0, b, 22), ...ring(12, (q, i) => arm(q, .09, i % 2 ? .20 : .226, .046, .010, i % 2 ? b : a, .008)), cy(.062, .02, .044, 0, 0, a, 18), cy(.036, .02, .056, 0, 0, c, 14)] },
+  { id: 'kartan', ad: 'Kar tanesi', c: ['#dcebf6', '#8fb4d2', '#4a6a9c'], ac: 'n:11', f: (a, b, c) => [...ring(6, q => [arm(q, .02, .226, .024, .020, a, .02), arm(q, .12, .19, .014, .012, b, .012, .026, .060), arm(q, .12, .19, .014, .012, b, .012, .026, -.060)]), cy(.048, .04, .02, 0, 0, a, 6), cy(.026, .02, .044, 0, 0, c, 12)] },
+  { id: 'bakir', ad: 'Bakır', c: ['#c0703f', '#8c4a2c', '#f1e6d2'], ac: '1.yayla', f: (a, b, c) => [...ring(7, q => arm(q, .03, .224, .060, .040, a, .032)), tor(.226, .012, .008, b, 28), cy(.070, .05, .03, 0, 0, b, 18), cy(.038, .02, .058, 0, 0, c, 14)] },
+  { id: 'pul', ad: 'Balık pulu', c: ['#8fc0cc', '#4a7f92', '#e8902c'], ac: '3.balik', f: (a, b, c) => [cy(R - .01, .03, -.012, 0, 0, b, 24), ...ring(12, (q, i) => cy(.052, .02, .006, Math.cos(q) * .175, Math.sin(q) * .175, i % 2 ? a : '#b9dbe2', 10)), ...ring(8, (q, i) => cy(.046, .02, .016, Math.cos(q + .2) * .105, Math.sin(q + .2) * .105, i % 2 ? '#b9dbe2' : a, 10)), cy(.056, .05, .02, 0, 0, c, 14)] },
+  { id: 'makara', ad: 'Film makarası', c: ['#d8d4ca', '#3a3640', '#c4432e'], ac: 'b:makara', f: (a, b, c) => [cy(R - .004, .034, -.004, 0, 0, a, 28), ...ring(5, q => cy(.056, .014, .018, Math.cos(q) * .135, Math.sin(q) * .135, b, 16)), tor(.224, .012, .014, b, 28), cy(.040, .04, .02, 0, 0, c, 12)] },
+];
+export function jantG(id, w) { const q = JANT.find(j => j.id === id); if (!q || !q.f) return null; const L = [cy(.245, w * 1.30, 0, 0, 0, DK, 20)], x = w * .72; for (const s of [1, -1]) for (const g of [tor(R + .002, .014, .004, q.c[0], 26), ...q.f(...q.c)]) { if (s < 0) g.rotateY(Math.PI); L.push(g.translate(s * x, 0, 0)); } return mergeGeometries(L.map(g => { g.deleteAttribute('uv'); return g; })); }

@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><color name="zemin">#F0B63C</color><color name="koyu">#2A1F18</color>
+<style name="Oyun" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/koyu</item><item name="android:windowFullscreen">true</item></style></resources>

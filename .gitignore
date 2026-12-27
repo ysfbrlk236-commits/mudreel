@@ -1,0 +1,17 @@
+node_modules/
+oyun/dist/
+windows/cikti/
+windows/*.zip
+windows/app/oyun/*
+!windows/app/oyun/.gitkeep
+android/app/assets/oyun/*
+!android/app/assets/oyun/.gitkeep
+# imza anahtarı ve derleme araçları depoya girmez
+android/gizli/
+android/arac/
+android/cikti/
+android/o/
+*.p12
+*.jks
+*.keystore
+__pycache__/
