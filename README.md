@@ -57,14 +57,14 @@ cd windows/app
 npx electron@45.8.2 .
 ```
 
-Windows zip dosyası `windows/paket.mjs` ile (Linux ya da WSL), APK `android/yap.sh` ile hazırlanır. APK için derleme araçları ve imza anahtarı ayrıca gerekir; bu depoda yoktur.
+Windows zip dosyası `windows/paket.mjs` ile hazırlanır (Linux ya da WSL gerekir).
 
 ## Klasörler
 
 - `oyun/src/` oyunun kodu: `main.js` ana döngü, `physics.js` araç fiziği, `terrain.js` arazi ve parkurlar, `world.js` ışık, ağaç, çim, `truck.js` araç modelleri ve hasar, `net.js` online
-- `windows/`, `android/` uygulama kabukları
+- `windows/` Windows uygulaması (Electron)
 
-Oyunun eski adı Overmoor'du. Kayıtlar ve Android paketi içeride bu adı kullanmaya devam eder.
+Oyunun eski adı Overmoor'du. Kayıtlar ve online odalar içeride bu adı kullanmaya devam eder.
 
 ## Yapım
 
